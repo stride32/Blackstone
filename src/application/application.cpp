@@ -24,7 +24,8 @@ namespace Blackstone {
         window_ = std::make_unique<Window>(1920, 1080, "Blackstone Window", target_window_, hInstance, nCmdShow);
         device_ = std::make_unique<Device>();
         swapchain_ = std::make_unique<Swapchain>(device_.get(), window_->width(), window_->height(), window_->handle());
-    
+        capture_ = std::make_unique<Capture>(device_.get());
+
         EventBus::subscribe<ApplicationQuitEvent>([this](const ApplicationQuitEvent& event) {
             running_ = false;
         });
@@ -34,10 +35,13 @@ namespace Blackstone {
 
     void Application::run() {
         running_ = true;
+        capture_->start(target_window_);
 
         while (running_) {
             window_->update();
             window_->render(nullptr);
         }
+
+        capture_->stop();
     }
 }

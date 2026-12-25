@@ -56,9 +56,6 @@ namespace Blackstone {
         desc.Scaling = DXGI_SCALING::DXGI_SCALING_STRETCH;
         desc.Flags = {};
 
-        DXGI_SWAP_CHAIN_FULLSCREEN_DESC fullscreen_desc = {};
-        fullscreen_desc.Windowed = true;
-
         ComPtr<ID3D11Device> device = device_->device();
         ComPtr<IDXGIFactory2> factory = device_->dxgi_factory();
 
@@ -66,20 +63,20 @@ namespace Blackstone {
             device.Get(),
             hwnd_,
             &desc,
-            &fullscreen_desc,
             nullptr,
-            &swapchain_
+            nullptr,
+            swapchain_.GetAddressOf()
         ));
     }
 
     bool Swapchain::create_resources() {
-        if (FAILED(swapchain_->GetBuffer(0, IID_PPV_ARGS(&back_buffer_)))) {
+        if (FAILED(swapchain_->GetBuffer(0, IID_PPV_ARGS(back_buffer_.GetAddressOf())))) {
             return false;
         }
 
         ComPtr<ID3D11Device> device = device_->device();
 
-        if (FAILED(device->CreateRenderTargetView(back_buffer_.Get(), nullptr, &render_target_))) {
+        if (FAILED(device->CreateRenderTargetView(back_buffer_.Get(), nullptr, render_target_.GetAddressOf()))) {
             return false;
         }
 

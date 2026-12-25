@@ -40,13 +40,13 @@ namespace Blackstone {
             D3D_FEATURE_LEVEL_11_0
         };
 
-        HRESULT hr = D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, flags, levels, ARRAYSIZE(levels), D3D11_SDK_VERSION, &device_, &level_, &device_context_);
+        HRESULT hr = D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, flags, levels, ARRAYSIZE(levels), D3D11_SDK_VERSION, device_.GetAddressOf(), &level_, device_context_.GetAddressOf());
 
         return SUCCEEDED(hr);
     }
 
     bool Device::initialize_dxgi() {
-        return SUCCEEDED(CreateDXGIFactory1(IID_PPV_ARGS(&dxgi_factory_)));
+        return SUCCEEDED(CreateDXGIFactory1(IID_PPV_ARGS(dxgi_factory_.GetAddressOf())));
     }
 
     ComPtr<ID3D11Device> Device::device() const noexcept {

@@ -7,7 +7,7 @@ target("Blackstone")
     set_pcxxheader("src/pch.hpp")
     add_files("src/**.cpp")
     add_includedirs("src/")
-    add_syslinks("d3d11", "dxgi", "d3dcompiler", "dxguid", "user32", "gdi32")
+    add_syslinks("d3d11", "dxgi", "d3dcompiler", "dxguid", "user32", "gdi32", "runtimeobject", "ole32", "oleaut32")
 
     if is_plat("windows") then
         if is_mode("debug") then

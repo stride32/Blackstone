@@ -5,9 +5,13 @@
 
 int run(HINSTANCE hInstance, int nCmdShow) {
     try {
+        winrt::init_apartment(winrt::apartment_type::multi_threaded);
+
         Blackstone::Application* app = new Blackstone::Application(hInstance, nCmdShow);
         app->run();
         
+        winrt::uninit_apartment();
+
         return EXIT_SUCCESS;
     } catch (const std::exception& e) {
         std::cerr << e.what() << std::endl;
